@@ -14,9 +14,11 @@ All manual, named by instance first:
 | Workflow | What it does |
 | --- | --- |
 | **Production · Release** | the newest core release live: bump, Deploy server, Build phone app with the Play upload |
-| **Production · Deploy server** | D1 migrations, the app Worker (API + Studio), the admin plane, on the pinned core |
+| **Production · Bootstrap** | creates production's D1 database and R2 bucket where missing, once; never deletes |
+| **Production · Deploy server** | D1 migrations, the app Worker (API + Studio), the admin plane, on the pinned core; stops when the database or bucket is missing |
 | **Production · Build phone app** | APK + App Bundle with the production key; `track: internal` uploads to Play |
 | **Staging · Update** | core's `main` (or a `ref`) on staging: Deploy server, then Build phone app with the Play upload; staging's data stays |
+| **Staging · Bootstrap** | creates staging's D1 database and R2 bucket where missing, once; never deletes |
 | **Staging · Deploy server** | the same for staging, on core's `main` or a `ref` |
 | **Staging · Build phone app** | "OpenClapper Staging", APK + App Bundle; `track: internal` uploads to Play |
 | **Staging · Recreate from production** | staging rebuilt as a copy of production (production only read), then deployed |
@@ -63,6 +65,9 @@ badge in the Studio and the admin board. Its settings are the `staging` GitHub e
 
 - **Staging · Update**: core's `main` (or the `ref` given) on staging, server first, then the app with the
   upload to the internal track. Staging's data stays as it is, to see how new code behaves on it.
+- **Staging · Bootstrap**: creates staging's database and bucket where they are missing. Needed once, and
+  again after deleting one of them on purpose to start staging over. A deploy never creates them: it
+  stops and names what it did not find.
 - **Staging · Deploy server**: core's `main` (or the `ref` given) to staging.
 - **Staging · Build phone app**: "OpenClapper Staging" (`org.openclapper.staging`), next to the production app,
   as an APK and an App Bundle; with `track: internal` the bundle also goes to the staging app's internal
