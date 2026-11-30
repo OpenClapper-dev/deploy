@@ -1,0 +1,26 @@
+# Creates what staging needs in the Cloudflare account before a first deploy: its D1 database and its R2
+# bucket, as the staging environment names them (core's Bootstrap instance). Once, and again after one
+# of the two was deleted on purpose to start staging over; what exists is left alone, nothing is
+# deleted. Staging · Deploy server never creates them: it stops when one is missing. Then run
+# Staging · Update.
+name: Staging · Bootstrap
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit of core whose script to run
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    uses: OpenClapper-dev/core/.github/workflows/bootstrap-instance.yml@main
+    with:
+      path: core
+      environment: staging
+      ref: ${{ inputs.ref || 'main' }}
+    secrets: inherit
