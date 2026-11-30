@@ -1,9 +1,10 @@
 # Creates what production needs in the Cloudflare account before a first deploy: its D1 database and its
-# R2 bucket, as the production environment names them (core's Bootstrap instance, on the version the
-# core/ submodule is pinned to). Once, and again after one of the two was deleted on purpose; what
-# exists is left alone, nothing is deleted. Production · Deploy server never creates them: it stops
-# when one is missing. Manual only. Afterwards pin the database's id (the run's summary names it) as
-# the production environment's D1_DATABASE_ID variable.
+# R2 bucket, as the production environment names them (core's Bootstrap instance). Once, and again
+# after one of the two was deleted on purpose; what exists is left alone, nothing is deleted.
+# Production · Deploy server never creates them: it stops when one is missing. Manual only.
+# It follows core's main instead of the pin: it runs before the first deploy of a version, so before
+# the pin moves, and it only ever creates. Afterwards set the database's id (the run's summary names
+# it) as the production environment's D1_DATABASE_ID variable.
 name: Production · Bootstrap
 
 on:
@@ -14,8 +15,9 @@ permissions:
 
 jobs:
   bootstrap:
-    uses: OpenClapper-dev/core/.github/workflows/bootstrap-instance.yml@a206d683f0a883aae99285a11926c8a613bedbfc
+    uses: OpenClapper-dev/core/.github/workflows/bootstrap-instance.yml@main
     with:
       path: core
       environment: production
+      ref: main
     secrets: inherit
