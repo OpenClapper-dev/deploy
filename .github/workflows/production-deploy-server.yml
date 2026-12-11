@@ -9,7 +9,7 @@ on:
 
 jobs:
   deploy:
-    uses: OpenClapper-dev/core/.github/workflows/deploy-server.yml@0b08a6ac7bb9c59689132fe2b20fb76965341d87
+    uses: OpenClapper-dev/core/.github/workflows/deploy-server.yml@a70397bd3cd8a877ba0da80a2f07e17d710a031e
     with:
       path: core
       environment: production
