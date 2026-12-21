@@ -17,7 +17,7 @@ on:
 
 jobs:
   build:
-    uses: OpenClapper-dev/core/.github/workflows/build-phone-app.yml@41ab92159d8d6a547e34db46a8b5d259be46f731
+    uses: OpenClapper-dev/core/.github/workflows/build-phone-app.yml@1a509f0959a21ba0f6ab0baea4d561c3f3e1c602
     with:
       path: core
       environment: production
